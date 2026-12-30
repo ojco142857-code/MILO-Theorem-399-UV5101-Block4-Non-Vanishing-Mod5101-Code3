@@ -1,0 +1,17 @@
+REGISTRO DE COMPILACION LEAN 4 — Teorema #399 de MILO
+=====================================================
+Fecha: 2026-12-30 (America/Bogota)
+Carpeta: 176_Teorema_399_UV5101_Bloque4_Cierre_Ampliado
+Entorno: WSL2 + Lean 4.36.0 + Mathlib (/mnt/f/DEMOSTRACION/MILO_DATOS/Lean/mathlib4)
+Control de nucleos: LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0
+
+Salida exacta de compilacion:
+=== 176_Teorema_399_UV5101_Bloque4_Cierre_Ampliado ===
+Teorema399UV5101Bloque4_EXIT_1=0
+'Teorema399UV5101Bloque4Verificado.teorema_399_uv5101_4' depends on axioms: [propext, Quot.sound]
+'Teorema399UV5101Bloque4Verificado.motor1_norma_y_orden_425' depends on axioms: [propext, Quot.sound]
+'Teorema399UV5101Bloque4Verificado.motor2_inverso_conjugado_424' depends on axioms: [propext, Quot.sound]
+'Teorema399UV5101Bloque4Verificado.motor3_extremos_bloque4' depends on axioms: [propext, Quot.sound]
+'Teorema399UV5101Bloque4Verificado.motor4_puente_universal_bloque4' depends on axioms: [propext, Quot.sound]
+'Teorema399UV5101Bloque4Verificado.teorema_maestro_399' depends on axioms: [propext, Quot.sound]
+Teorema399UV5101Bloque4_EXIT_2=0

@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Cierre del quinto y \'ultimo bloque de no anulaci\'on de $h_{17}^m \pmod{5101}$ (\texttt{uv5101\_4}, $m \in [340, 424]$)}\\[0.5em]
+{\large Teorema \#399 del \'Indice Maestro de MILO (\texttt{uv5101\_4})}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 30 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+En la investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos, distintos y primitivos con las ocho sumas m\'agicas iguales, el Bloque Modular 4 del C\'odigo \#3 en el Nivel 3 ($N_3$) cierra $945{,}421$ parejas $(d, m)$ de la familia infinita $L = 5^a \cdot 17 \cdot 661$ combinando una reducci\'on algebraica en $\Z/5101\Z$ con la partici\'on del per\'iodo exacto $425$ de $h_{17} = (3160, 2735)$ en cinco bloques de $85$ exponentes. El Teorema \#399 del \'Indice Maestro de MILO (\texttt{uv5101\_4}) certifica en Lean 4.36.0 + Mathlib el quinto y \'ultimo bloque $m \in [340, 424]$: ninguna potencia $h_{17}^m = (u_m, v_m)$ anula coordenada alguna en $\Z/5101\Z$. Cuatro motores estructurales confirman la norma unitaria $1$ y el orden multiplicativo exacto $425$, el cierre del ciclo en el inverso conjugado $h_{17}^{424} = (3160, 2366)$, los valores exactos en $m = 340, 382, 424$ y el puente universal sobre todo entero $340 \le m < 425$.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados, Nivel 3 ($N_3$), C\'odigo \#3 Bloque 4, enteros gaussianos m\'odulo $5101$, bloque \texttt{uv5101\_4}, Lean 4.36.0, Mathlib.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema abierto del cuadrado m\'agico $3\times 3$ de cuadrados perfectos pide determinar si existen nueve enteros estrictamente positivos y distintos cuyos cuadrados ($+z^2 > 0$, $z \in \Z_{>0}$), dispuestos en una matriz $3\times 3$ primitiva, igualen las ocho sumas m\'agicas. La literatura de referencia —Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome--Yamagishi~\cite{RomeYamagishi2023} y Auel--Singer~\cite{AuelSinger2024}— muestra c\'omo la aritm\'etica de enteros gaussianos $\Z[i]$ y sus reducciones m\'odulo primos $s \equiv 1 \pmod 4$ proporcionan obstrucciones modulares de alcance universal.
+
+En el sistema MILO, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados formalmente. En el Nivel 3 ($N_3$), el Bloque Modular 4 del C\'odigo \#3 (\path{FORMAL_N3/Codigo03_MILO4080_661_Bloque4_CierreAmpliado_945421.lean}) cierra las $5 \times 425 = 2{,}125$ parejas alcanzables en $\Z/5101\Z$ mediante cinco teoremas consecutivos de $85$ exponentes cada uno: \texttt{uv5101\_0} ($[0, 84]$), \texttt{uv5101\_1} ($[85, 169]$), \texttt{uv5101\_2} ($[170, 254]$, \#397), \texttt{uv5101\_3} ($[255, 339]$, \#398) y \texttt{uv5101\_4} ($[340, 424]$, \#399). El Teorema \#399 completa as\'i el ciclo entero de $5 \times 85 = 425$ exponentes.
+
+\medskip
+\noindent\textbf{Enunciado formal (Teorema \#399 de MILO, \texttt{uv5101\_4}).}
+\emph{Sea $h_{17} = (3160, 2735) \in (\Z/5101\Z)^2$ con multiplicaci\'on gaussiana $\mathrm{gm}((a,b),(c,d)) = (ac - bd,\, ad + bc)$ y potenciaci\'on binaria $\mathrm{gp}(z, e)$. Para todo $r \in \mathrm{Fin}\,85$, poniendo $m = 340 + r$ y $Z = \mathrm{gp}(h_{17}, m)$,}
+\[
+(Z_1 = 0 \lor Z_2 = 0) \implies m = 0,
+\]
+\emph{lo cual, al ser $340 + r > 0$, certifica $Z_1 \neq 0 \land Z_2 \neq 0$ en los $85$ exponentes del bloque $m \in [340, 424]$.}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Este resultado certifica incondicionalmente el quinto y \'ultimo bloque $m \in [340, 424]$ de no anulaci\'on de $h_{17}^m$ en $\Z/5101\Z$. No cierra por s\'i solo las dem\'as ramas de la familia $5^a \cdot 17 \cdot 661$, el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{Aritm\'etica gaussiana m\'odulo $5101$ y cierre del ciclo de orden $425$}
+
+El primo $s = 5101$ verifica $5101 \equiv 1 \pmod 4$, con factorizaci\'on $5101 - 1 = 5100 = 2^2 \cdot 3 \cdot 5^2 \cdot 17 = 12 \cdot 425$. El elemento $h_{17} = (3160, 2735)$ tiene norma unitaria en $\Z/5101\Z$:
+\[
+3160^2 + 2735^2 = 9{,}985{,}600 + 7{,}480{,}225 = 17{,}465{,}825 = 3{,}424 \cdot 5101 + 1 \equiv 1 \pmod{5101}.
+\]
+El Motor 1 certifica que su orden multiplicativo es exactamente $425 = 5^2 \cdot 17$, comprobando $h_{17}^{425} = (1, 0)$ y descartando todos sus divisores propios maximales $85 = 425/5$ y $25 = 425/17$ (as\'i como $17$). Como el bloque 4 cubre precisamente el tramo final $m \in [340, 424]$, su \'ultimo elemento $m = 424 = 425 - 1$ es el inverso multiplicativo de $h_{17}$. Al tener norma unitaria, el inverso coincide con el conjugado gaussiano (Motor 2):
+\[
+h_{17}^{424} = \overline{h_{17}} = (3160,\; -2735) \equiv (3160,\; 2366) \pmod{5101},
+\]
+pues $2735 + 2366 = 5101 \equiv 0 \pmod{5101}$ y $(3160, 2366) \cdot (3160, 2735) = (3160^2 + 2735^2, 0) \equiv (1, 0) \pmod{5101}$.
+
+\begin{center}
+\tablacaption{Tabla 1: Partici\'on completa del per\'iodo $425$ de $h_{17} \pmod{5101}$ en cinco bloques de $85$ exponentes.}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrllrl}
+\hline
+Bloque & Teorema & Rango $m$ & Valor inicial $h_{17}^{m_{\min}}$ & Anulaciones & Estado en MILO \\
+\hline
+\texttt{uv5101\_0} & \#395 & $[0, 84]$    & $(1, 0)$       & Solo $m=0$ & Certificado \\
+\texttt{uv5101\_1} & \#396 & $[85, 169]$  & $h_{17}^{85}$  & 0 & Certificado \\
+\texttt{uv5101\_2} & \#397 & $[170, 254]$ & $h_{17}^{170}$ & 0 & Certificado \\
+\texttt{uv5101\_3} & \#398 & $[255, 339]$ & $h_{17}^{255}$ & 0 & Certificado \\
+\textbf{\texttt{uv5101\_4}} & \textbf{\#399} & \textbf{$[340, 424]$} & \textbf{$(1712, 4625)$} & \textbf{0} & \textbf{Cierra el ciclo ($5\cdot 85 = 425$)} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Simetr\'ia de conjugaci\'on y acoplamiento con la reducci\'on \texttt{red\_alg}}
+
+En el Bloque 4 del C\'odigo \#3, para cada una de las $5$ clases alcanzables $d = 255k + 2$ ($k \in \mathrm{Fin}\,5$), la potencia $UV = h_{661}^d \pmod{5101}$ tiene ambas coordenadas no nulas ($U \neq 0, V \neq 0$). El lema algebraico \texttt{red\_alg} sobre el cuerpo $\mathbb{F}_{5101}$ establece entonces la equivalencia exacta:
+\[
+(D = D' \lor D + D' = 0) \iff (u_m = 0 \lor v_m = 0),
+\]
+donde $D = v_m U + u_m V$ y $D' = v_m U - u_m V$. Gracias a la partici\'on en cinco bloques culminada por el Teorema \#399, la \'unica soluci\'on de $u_m = 0 \lor v_m = 0$ en todo $m \in [0, 424]$ es $m = 0$, cerrando de forma exhaustiva las $5 \times 425 = 2{,}125$ parejas de $\Z/5101\Z$ y forzando $425 \mid m$ (en particular $25 \mid m$).
+
+Adem\'as, la simetr\'ia de conjugaci\'on $h_{17}^{425 - j} = \overline{h_{17}^j} = (u_j,\, 5101 - v_j)$ refleja exactamente el bloque 4 ($m \in [340, 424]$) sobre el bloque 0 ($j \in [1, 85]$): en particular, $h_{17}^{340} = (1712, 4625)$ es el conjugado exacto de $h_{17}^{85} = (1712, 476)$, $h_{17}^{382} = (3187, 1808)$ es el conjugado de $h_{17}^{43} = (3187, 3293)$ y $h_{17}^{424} = (3160, 2366)$ es el conjugado de $h_{17}^{1} = (3160, 2735)$ (Motor 3, Tabla~2).
+
+\begin{center}
+\tablacaption{Tabla 2: Muestreo exacto del bloque 4 ($m \in [340, 424]$) y conjugados en $[1, 85]$ (SymPy / Motor 3).}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrlrr}
+\hline
+$m$ & $h_{17}^m = (u_m, v_m)$ & $425 - m$ & Conjugado $(u_m, 5101 - v_m)$ & Norma & Rol \\
+\hline
+340 & $(1712, 4625)$ & 85 & $(1712, 476)$  & 1 & Inicio bloque 4 \\
+350 & $(1572, 4514)$ & 75 & $(1572, 587)$  & 1 & Control $+10$ \\
+360 & $(157, 956)$   & 65 & $(157, 4145)$  & 1 & Control $+20$ \\
+370 & $(1428, 205)$  & 55 & $(1428, 4896)$ & 1 & Control $+30$ \\
+382 & $(3187, 1808)$ & 43 & $(3187, 3293)$ & 1 & Punto medio \\
+395 & $(696, 4815)$  & 30 & $(696, 286)$   & 1 & Control $+55$ \\
+410 & $(1494, 2168)$ & 15 & $(1494, 2933)$ & 1 & Control $+70$ \\
+420 & $(488, 4695)$  &  5 & $(488, 406)$   & 1 & Control $+80$ \\
+424 & $(3160, 2366)$ &  1 & $(3160, 2735)$ & 1 & Cierre ($h_{17}^{-1}$) \\
+425 & $(1, 0)$       &  0 & $(1, 0)$       & 1 & Identidad \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Estructura del subgrupo c\'iclico de orden $425$ en $(\mathbb{Z}/5101\mathbb{Z})[i]$}
+
+Dado que $5101 \equiv 1 \pmod 4$, el polinomio $X^2 + 1$ se escinde sobre $\mathbb{F}_{5101}$, de modo que el anillo cociente $(\Z/5101\Z)[i]$ es isomorfo al producto directo $\mathbb{F}_{5101} \times \mathbb{F}_{5101}$. Bajo este isomorfismo, el grupo de elementos de norma unitaria $N(u, v) = u^2 + v^2 = 1$ es isomorfo al grupo multiplicativo $\mathbb{F}_{5101}^\times$, c\'iclico de orden $5100 = 2^2 \cdot 3 \cdot 5^2 \cdot 17$. El elemento $h_{17} = (3160, 2735)$ genera el subgrupo \'unico de orden $425 = 5^2 \cdot 17$ (de \'indice $12$ en $\mathbb{F}_{5101}^\times$).
+
+La importancia estructural del orden impar $425$ es doble:
+\begin{enumerate}
+\item Ning\'un elemento del subgrupo $\langle h_{17} \rangle$ puede coincidir con $(-1, 0)$ ni con $(0, \pm 1)$, porque dichos elementos tienen \'ordenes $2$ y $4$, respectivamente, y $\gcd(4, 425) = 1$.
+\item Por consiguiente, ninguna potencia $h_{17}^m$ con $0 < m < 425$ puede caer en los ejes coordenados $\{u = 0\} \cup \{v = 0\}$ del plano $(\Z/5101\Z)^2$: en efecto, sobre la circunferencia unitaria $u^2 + v^2 = 1$, $u = 0$ fuerza $v^2 = 1 \implies (u, v) = (0, \pm 1)$ (orden $4$), mientras que $v = 0$ fuerza $u^2 = 1 \implies (u, v) = (\pm 1, 0)$ (orden $1$ o $2$).
+\end{enumerate}
+Este argumento de teor\'ia de grupos explica conceptualmente por qu\'e los cinco bloques \texttt{uv5101\_0}--\texttt{uv5101\_4} exhiben cero anulaciones para todo $1 \le m \le 424$, y por qu\'e la certificaci\'on directa del Teorema \#399 en el quinto bloque $m \in [340, 424]$ remata de manera completamente constructiva y libre de librer\'ias pesadas el cierre de las $2{,}125$ parejas m\'odulo $5101$.
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+Los dos m\'odulos Lean~4 del paquete compilan en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}) usando \'unicamente el import m\'inimo \path{Mathlib.Data.ZMod.Basic}, logrando \texttt{EXIT\_CODE = 0}, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide} y solo axiomas est\'andar (Tabla~3). La auditor\'ia independiente en SymPy recorri\'o los $85$ exponentes $m \in [340, 424]$, confirmando cero anulaciones de $u_m$ ni $v_m$, norma unitaria $1$ en todos los puntos y el cierre exacto $h_{17}^{425} = (1, 0)$.
+
+\begin{center}
+\tablacaption{Tabla 3: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.4cm}p{4.1cm}}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas \\
+\hline
+\path{teorema_399_uv5101_4} & Teorema \#399: no anulaci\'on en $[340, 424]$ & \texttt{[propext, Quot.sound]} \\
+\path{motor1_norma_y_orden_425} & Norma unitaria $1$ y orden exacto $425$ & \texttt{[propext, Quot.sound]} \\
+\path{motor2_inverso_conjugado_424} & Cierre $h_{17}^{424} = (3160, 2366) = h_{17}^{-1}$ & \texttt{[propext, Quot.sound]} \\
+\path{motor3_extremos_bloque4} & Valores exactos en $m = 340, 382, 424$ & \texttt{[propext, Quot.sound]} \\
+\path{motor4_puente_universal_bloque4} & Puente $\forall m \in [340, 424]$ y $5 \cdot 85 = 425$ & \texttt{[propext, Quot.sound]} \\
+\path{teorema_maestro_399} & Conjunci\'on maestra de \#399 y Motores & \texttt{[propext, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} J.~Cain, \emph{Gaussian integers and magic squares of squares}, manuscrito t\'ecnico (2019).
+\bibitem{RomeYamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares problem}, preprint (2023).
+\bibitem{AuelSinger2024} A.~Auel y S.~Singer, \emph{Arithmetic geometry of magic squares of squares}, preprint (2024).
+\bibitem{MILO03B4} Proyecto MILO, \emph{C\'odigo \#3 Bloque 4 — Cierre ampliado $945{,}421$}, archivo \path{FORMAL_N3/Codigo03_MILO4080_661_Bloque4_CierreAmpliado_945421.lean}, l\'inea 56 (2026).
+\bibitem{Demo399} G.~A.~Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#399 de MILO (\texttt{uv5101\_4})}, documento adjunto \path{Demostracion_Completa_Teorema_399.pdf} (2026).
+\end{thebibliography}
+
+\end{document}

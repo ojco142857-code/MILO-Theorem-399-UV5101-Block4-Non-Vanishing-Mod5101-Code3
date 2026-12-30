@@ -1,0 +1,38 @@
+VERIFICACION FORMAL FINAL EN LEAN 4.36.0 + MATHLIB
+===================================================
+Teorema #399 de MILO (uv5101_4)
+Fuente original: FORMAL_N3/Codigo03_MILO4080_661_Bloque4_CierreAmpliado_945421.lean (linea 56)
+Fecha de verificacion: 2026-12-30 (America/Bogota, Honda, Tolima, Colombia)
+Toolchain: leanprover/lean4:v4.36.0-rc1
+Ejecucion en serie: LEAN_NUM_THREADS=1, lean -j 1, LEAN_ACTIVOS: 0
+
+1. RESULTADO DE COMPILACION
+---------------------------
+- Teorema399UV5101Bloque4.lean            -> EXIT_CODE = 0
+- Teorema399UV5101Bloque4Verificado.lean  -> EXIT_CODE = 0
+- Huecos (sorry / sorryAx): 0
+- Evaluacion nativa (native_decide / ofReduceBool / trustCompiler): 0 (NO USADO)
+
+2. AXIOMAS CERTIFICADOS (#print axioms)
+---------------------------------------
+- Teorema399UV5101Bloque4Verificado.teorema_399_uv5101_4:
+    [propext, Quot.sound]
+- Teorema399UV5101Bloque4Verificado.motor1_norma_y_orden_425:
+    [propext, Quot.sound]
+- Teorema399UV5101Bloque4Verificado.motor2_inverso_conjugado_424:
+    [propext, Quot.sound]
+- Teorema399UV5101Bloque4Verificado.motor3_extremos_bloque4:
+    [propext, Quot.sound]
+- Teorema399UV5101Bloque4Verificado.motor4_puente_universal_bloque4:
+    [propext, Quot.sound]
+- Teorema399UV5101Bloque4Verificado.teorema_maestro_399:
+    [propext, Quot.sound]
+
+3. AUDITORIA ARITMETICA INDEPENDIENTE (SYMPY / PYTHON)
+------------------------------------------------------
+- Verificados los 85 exponentes m in [340, 424] en ZMod 5101: 0 anulaciones de u_m ni v_m,
+  norma unitaria 1 en todos los puntos, orden exacto 425 e inverso conjugado h17^424 = (3160, 2366).
+- PDFs aprobados por compuerta automatica (ALL_OK=True, 4 y 5 paginas, 0 errores, 0 undef,
+  0 Overfull \hbox, 0 pagebreaks, 0 floats, 0 md_bold).
+
+ESTADO: CERTIFICADO AL 100% EN LEAN 4.36.0 + MATHLIB Y SYMPY.

@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on completa del Teorema \#399 de MILO (\texttt{uv5101\_4})}\\[0.5em]
+{\large Cierre del bloque final $m \in [340, 424]$ de $h_{17}^m \pmod{5101}$, orden $425$ e inverso conjugado}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 30 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento presenta la demostraci\'on paso a paso, autocontenida y verificada en Lean 4.36.0 + Mathlib del Teorema \#399 del \'Indice Maestro de MILO (\texttt{uv5101\_4}), procedente de \path{FORMAL_N3/Codigo03_MILO4080_661_Bloque4_CierreAmpliado_945421.lean} (l\'inea 56), dentro de la investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \Z_{>0}$), distintos y primitivos con las ocho sumas m\'agicas iguales.
+
+Dentro del Bloque Modular 4 del C\'odigo \#3 en $N_3$, el per\'iodo multiplicativo $425$ del elemento gaussiano unitario $h_{17} = (3160, 2735) \in (\Z/5101\Z)^2$ se divide en cinco bloques disjuntos de $85$ exponentes. El Teorema \#399 certifica el quinto y \'ultimo bloque $m \in [340, 424]$, cerrando completamente el ciclo de $425$ exponentes.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#399 y motores estructurales.}
+\begin{enumerate}
+\item \textbf{(Teorema \#399, \texttt{uv5101\_4})} Para todo $r \in \mathrm{Fin}\,85$, poniendo $m = 340 + r$ y $Z = \mathrm{gp}(h_{17}, m)$ en $(\Z/5101\Z)^2$, $(Z_1 = 0 \lor Z_2 = 0) \implies m = 0$.
+\item \textbf{(Motor 1)} Norma unitaria $3160^2 + 2735^2 \equiv 1 \pmod{5101}$ y orden multiplicativo exacto $425$ ($h_{17}^{425} = (1,0)$ y $h_{17}^d \neq (1,0)$ para $d \in \{17, 25, 85\}$).
+\item \textbf{(Motor 2)} Inverso conjugado exacto al cierre del bloque: $h_{17}^{424} = (3160, 2366)$, con $h_{17}^{424} \cdot h_{17} = (1, 0)$ y $2735 + 2366 \equiv 0 \pmod{5101}$.
+\item \textbf{(Motor 3)} Puntos de control exactos: $h_{17}^{340} = (1712, 4625)$, $h_{17}^{382} = (3187, 1808)$ y $h_{17}^{424} = (3160, 2366)$.
+\item \textbf{(Motor 4)} Contabilidad exacta $5 \cdot 85 = 425$ y puente universal $\forall m \in \N,\; 340 \le m < 425 \implies \mathrm{checkUV5101}(m)$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+La demostraci\'on certifica incondicionalmente la no anulaci\'on de ambas coordenadas de $h_{17}^m \pmod{5101}$ en el quinto y \'ultimo bloque $m \in [340, 424]$. No cierra por s\'i sola las dem\'as ramas de $5^a \cdot 17 \cdot 661$, el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: Definici\'on del anillo $(\mathbb{Z}/5101\mathbb{Z})[i]$ y potenciaci\'on binaria}
+
+Sobre $s = 5101$ (primo congruente con $1 \pmod 4$), el producto gaussiano $\mathrm{gm}((a,b),(c,d)) = (ac - bd,\, ad + bc)$ es asociativo, conmutativo, tiene identidad $(1, 0)$ y conserva la norma $N(a, b) = a^2 + b^2 \pmod{5101}$:
+\[
+N(\mathrm{gm}(z, w)) = (ac - bd)^2 + (ad + bc)^2 = (a^2 + b^2)(c^2 + d^2) = N(z)\,N(w).
+\]
+La funci\'on \texttt{gpBinAux} ejecuta la potenciaci\'on binaria con presupuesto de combustible $16$ (suficiente para todo exponente $e < 2^{16} = 65{,}536$, y en particular para todo $e \le 425$). En cada paso divide $e$ por $2$ y multiplica el acumulador por la base al cuadrado cuando $e$ es impar, computando exactamente $z^e$ en $O(\log e)$ multiplicaciones.
+
+\section{Paso 2: Norma unitaria y orden multiplicativo exacto $425$ (Motor 1)}
+
+Para el generador $h_{17} = (3160, 2735) \in (\Z/5101\Z)^2$, calculamos exactamente:
+\begin{align*}
+3160^2 &= 9{,}985{,}600, \qquad 2735^2 = 7{,}480{,}225,\\
+3160^2 + 2735^2 &= 17{,}465{,}825 = 3{,}424 \cdot 5101 + 1 \equiv 1 \pmod{5101}.
+\end{align*}
+Al ser $N(h_{17}) = 1$, toda potencia $h_{17}^m$ pertenece al grupo unitario de norma $1$ en $(\Z/5101\Z)[i]$, cuyo orden divide a $5101 - 1 = 5100 = 12 \cdot 425$. Evaluando por potenciaci\'on binaria:
+\begin{itemize}
+\item $h_{17}^{425} = (1, 0)$, luego $\mathrm{ord}(h_{17}) \mid 425 = 5^2 \cdot 17$;
+\item los dos divisores propios maximales de $425$ son $425/5 = 85$ y $425/17 = 25$; ambos cumplen $h_{17}^{85} = (1712, 476) \neq (1, 0)$ y $h_{17}^{25} \neq (1, 0)$ (al igual que $h_{17}^{17} \neq (1, 0)$).
+\end{itemize}
+Por el teorema de Lagrange, $\mathrm{ord}(h_{17}) = 425$ exactamente (Motor 1).
+
+\section{Paso 3: Cierre del ciclo en $m = 424$ e inverso conjugado (Motor 2)}
+
+Como $h_{17}$ tiene norma $1$ y orden $425$, su inverso multiplicativo es simult\'aneamente $h_{17}^{424}$ y el conjugado gaussiano $\overline{h_{17}} = (3160, -2735)$. Reduciendo $-2735$ m\'odulo $5101$ se obtiene $5101 - 2735 = 2366$, de modo que
+\[
+h_{17}^{424} = (3160,\, 2366), \qquad 2735 + 2366 = 5101 \equiv 0 \pmod{5101}.
+\]
+Multiplicando directamente $(3160, 2366)$ por $(3160, 2735)$ en $\Z/5101\Z$:
+\begin{align*}
+3160^2 - 2366 \cdot 2735 &= 9{,}985{,}600 - 6{,}471{,}010 = 3{,}514{,}590\\
+&= 689 \cdot 5101 + 1 \equiv 1 \pmod{5101},\\
+3160 \cdot 2735 + 2366 \cdot 3160 &= 3160 \cdot (2735 + 2366) = 3160 \cdot 5101 \equiv 0 \pmod{5101},
+\end{align*}
+lo que confirma $h_{17}^{424} \cdot h_{17} = (1, 0)$ (Motor 2).
+
+\section{Paso 4: Certificaci\'on exhaustiva de los $85$ exponentes $m \in [340, 424]$ y puente universal (Motores 3 y 4)}
+
+El Teorema \#399 (\texttt{uv5101\_4}) eval\'ua el predicado decidible $\mathrm{checkUV5101}(340 + r)$ sobre los $85$ \'indices $r \in \mathrm{Fin}\,85$ mediante el n\'ucleo de Lean 4 (\texttt{decide}, sin \texttt{native\_decide}). En cada uno de los $85$ exponentes $m \in [340, 424]$, ambas coordenadas $(u_m, v_m)$ son distintas de $0$ en $\Z/5101\Z$, por lo que la premisa $u_m = 0 \lor v_m = 0$ es falsa y la implicaci\'on $(u_m = 0 \lor v_m = 0) \to m = 0$ se satisface incondicionalmente. La Tabla~1 presenta un muestreo de diez puntos exactos a lo largo de $[340, 425]$ junto con sus conjugados en $[0, 85]$ (todos verificados en SymPy y los extremos certificados en Lean 4 por el Motor 3).
+
+\begin{center}
+\tablacaption{Tabla 1: Muestreo exacto del bloque 4 ($m \in [340, 424]$) y simetr\'ia de conjugaci\'on $m \leftrightarrow 425 - m$.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrr}
+\hline
+$m$ & $u_m$ & $v_m$ & $425 - m$ & $(u_{425-m}, v_{425-m})$ & $u_m^2 + v_m^2 \bmod 5101$ \\
+\hline
+340 & 1712 & 4625 & 85 & $(1712, 476)$  & 1 \\
+350 & 1572 & 4514 & 75 & $(1572, 587)$  & 1 \\
+360 &  157 &  956 & 65 & $(157, 4145)$  & 1 \\
+370 & 1428 &  205 & 55 & $(1428, 4896)$ & 1 \\
+382 & 3187 & 1808 & 43 & $(3187, 3293)$ & 1 \\
+395 &  696 & 4815 & 30 & $(696, 286)$   & 1 \\
+410 & 1494 & 2168 & 15 & $(1494, 2933)$ & 1 \\
+420 &  488 & 4695 &  5 & $(488, 406)$   & 1 \\
+424 & 3160 & 2366 &  1 & $(3160, 2735)$ & 1 \\
+425 &    1 &    0 &  0 & $(1, 0)$       & 1 \\
+\hline
+\end{tabular}}
+\end{center}
+
+Para el Motor 4, dado cualquier entero $m \in \N$ con $340 \le m < 425$, definimos $r = m - 340 < 85$. Entonces $340 + r = m$, y aplicando el Teorema \#399 al elemento $\langle r, h_{\mathrm{lt}} \rangle \in \mathrm{Fin}\,85$ obtenemos $\mathrm{checkUV5101}(m)$. Al acoplarse con los bloques previos \texttt{uv5101\_0}--\texttt{uv5101\_3} ($5 \cdot 85 = 425$), queda cubierto el per\'iodo completo $0 \le m < 425$.
+
+\section{Paso 5: Explicaci\'on algebraica por orden impar $425$ y comprobaci\'on de divisores}
+
+Conviene explicar conceptualmente por qu\'e ninguna potencia $h_{17}^m$ con $1 \le m \le 424$ puede anular su coordenada real o imaginaria en $\Z/5101\Z$. Como $N(h_{17}^m) = u_m^2 + v_m^2 = 1$ en el cuerpo $\mathbb{F}_{5101}$:
+\begin{itemize}
+\item Si $u_m = 0$, entonces $v_m^2 = 1 \implies v_m = \pm 1$, por lo que $h_{17}^m = (0, \pm 1)$, cuyo orden multiplicativo es exactamente $4$ ($(0, \pm 1)^2 = (-1, 0)$, $(0, \pm 1)^4 = (1, 0)$).
+\item Si $v_m = 0$, entonces $u_m^2 = 1 \implies u_m = \pm 1$, por lo que $h_{17}^m = (\pm 1, 0)$, de orden $1$ o $2$.
+\end{itemize}
+Pero por el Motor 1 el orden de $h_{17}$ es $425 = 5^2 \cdot 17$, que es \emph{impar}. Por el teorema de Lagrange, todo elemento del subgrupo c\'iclico $\langle h_{17} \rangle$ tiene orden divisor de $425$ (por tanto impar), lo que excluye de ra\'iz los \'ordenes $2$ y $4$. En particular, los \'unicos divisores propios maximales de $425$ son $85$, $25$ y $17$, donde el Motor 1 verifica expl\'icitamente:
+\[
+h_{17}^{85} = (1712, 476) \neq (1, 0), \qquad h_{17}^{25} = (1775, 4921) \neq (1, 0), \qquad h_{17}^{17} = (3903, 4868) \neq (1, 0).
+\]
+De este modo, la \'unica potencia con $u_m = 0$ o $v_m = 0$ en todo el ciclo $[0, 424]$ es $m = 0$, lo que respalda conceptualmente la certificaci\'on directa del Teorema \#399 sobre el bloque final $[340, 424]$.
+
+\section{Paso 6: Ensamblaje en el cierre de las $2{,}125$ parejas de $\mathbb{Z}/5101\mathbb{Z}$ y auditor\'ia SymPy}
+
+En \path{Codigo03_MILO4080_661_Bloque4_CierreAmpliado_945421.lean}, el teorema global \path{cierre_ampliado_universal_5101_y_110977} combina tres piezas exactas:
+\begin{enumerate}
+\item Las $5$ clases alcanzables $d = 255 k + 2$ ($k \in \mathrm{Fin}\,5$), donde $UV = h_{661}^d$ tiene ambas coordenadas no nulas ($U \neq 0, V \neq 0$) en $\Z/5101\Z$;
+\item La reducci\'on algebraica \texttt{red\_alg} sobre el cuerpo $\mathbb{F}_{5101}$: poniendo $D = v_m U + u_m V$ y $D' = v_m U - u_m V$, se tiene
+\begin{align*}
+D = D' &\iff D - D' = 2 u_m V = 0 \iff u_m = 0 \quad (\text{pues } 2 \neq 0 \text{ y } V \neq 0),\\
+D + D' = 0 &\iff 2 v_m U = 0 \iff v_m = 0 \quad (\text{pues } 2 \neq 0 \text{ y } U \neq 0),
+\end{align*}
+de donde $(D = D' \lor D + D' = 0) \iff (u_m = 0 \lor v_m = 0)$;
+\item Los cinco bloques \texttt{uv5101\_0}--\texttt{uv5101\_4} (culminados por el Teorema \#399), que obligan a $m = 0$ en todo el rango $0 \le m < 425$.
+\end{enumerate}
+As\'i se cierran exactamente $5 \times 425 = 2{,}125$ parejas $(d, m)$ m\'odulo $5101$, que sumadas a las $34 \times 27{,}744 = 943{,}296$ parejas de $\Z/110977\Z$ completan el total de $945{,}421$ parejas del C\'odigo \#3 Bloque 4.
+
+La auditor\'ia independiente en SymPy/Python recorri\'o los $85$ exponentes $m \in [340, 424]$, comprobando $0$ anulaciones de $u_m$ ni $v_m$, norma unitaria $1$ en los $85$ puntos, el cierre $h_{17}^{425} = (1, 0)$ y la identidad de inverso conjugado en $m = 424$.
+
+\begin{center}
+\tablacaption{Tabla 2: Resumen cuantitativo del bloque 4 ($m \in [340, 424]$) dentro del C\'odigo \#3 Bloque 4.}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llr}
+\hline
+Indicador & Descripci\'on & Valor certificado \\
+\hline
+M\'odulo primo & Primo $s \equiv 1 \pmod 4$ & $5101$ \\
+Orden de $h_{17}$ & Per\'iodo exacto en $(\Z/5101\Z)[i]$ & $425 = 5 \times 85$ \\
+Exponentes del bloque 4 & Tramo final $m \in [340, 424]$ & $85$ \\
+Anulaciones en $[340, 424]$ & Pares con $u_m = 0$ o $v_m = 0$ & $0$ \\
+Parejas cerradas en $\Z/5101\Z$ & $5$ clases de $d$ $\times$ $425$ clases de $m$ & $2{,}125$ \\
+\hline
+\end{tabular}}
+\end{center}
+
+Desde el punto de vista de la verificaci\'on formal en Lean 4, la divisi\'on del ciclo de $425$ exponentes en cinco bloques iguales de $85$ ($5 \times 85 = 425$) responde a una ingenier\'ia deliberada de eficiencia del n\'ucleo: cada bloque \texttt{uv5101\_k} ($k = 0, 1, 2, 3, 4$) se decide en pocos segundos sin saturar la memoria ni requerir evaluaci\'on nativa (\texttt{native\_decide}), manteniendo adem\'as la trazabilidad directa por teorema en el \'Indice Maestro de MILO (\#395--\#399). En particular, la prueba de los cuatro motores y del Teorema Maestro en este paquete prescinde por completo de \texttt{Classical.choice}, dependiendo \'unicamente de los dos axiomas constructivos est\'andar \texttt{[propext, Quot.sound]} en las seis declaraciones.
+
+\section{Paso 7: Verificaci\'on de las $5$ clases alcanzables $d = 255 k + 2$ y cierre total del ciclo}
+
+Para completar la perspectiva del C\'odigo \#3 Bloque 4 sobre $\Z/5101\Z$, conviene recordar c\'omo interact\'ua el bloque \texttt{uv5101\_4} ($m \in [340, 424]$) con el par\'ametro $d = 4080 t + 2$ de la progresi\'on completa. Dado que el orden de $h_{661}$ en $(\Z/5101\Z)[i]$ es $1275$ y $\gcd(4080, 1275) = 255$, el exponente $d \bmod 1275$ recorre exactamente $1275 / 255 = 5$ clases alcanzables:
+\[
+d \in \{2,\; 257,\; 512,\; 767,\; 1022\} \pmod{1275}.
+\]
+En cada una de esas cinco clases, \path{cierre_ampliado_no_anulacion_5101} certifica que ambas coordenadas $(U, V)$ de $h_{661}^d \pmod{5101}$ son distintas de cero. Al aplicar \texttt{red\_alg}, la condici\'on $D = D' \lor D + D' = 0$ se colapsa a $u_m = 0 \lor v_m = 0$ con independencia de $k \in \mathrm{Fin}\,5$. Por tanto, el cierre de los $85$ exponentes $m \in [340, 424]$ por el Teorema \#399 cierra simult\'aneamente $5 \times 85 = 425$ parejas $(d, m)$ y, unido a los cuatro bloques anteriores, completa las $5 \times 425 = 2{,}125$ parejas de $\Z/5101\Z$.
+
+\section{Paso 8: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete formal consta del extracto puro y del m\'odulo verificado detallados en la Tabla~3, compilados en serie en Lean 4.36.0 + Mathlib usando \'unicamente \path{Mathlib.Data.ZMod.Basic} (\texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \texttt{native\_decide}).
+
+\begin{center}
+\tablacaption{Tabla 3: Correspondencia formal y axiomas certificados (\texttt{\#print axioms}) en Lean 4.36.0.}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{5.4cm}p{4.1cm}}
+\hline
+Declaraci\'on Lean 4 & Rol en la demostraci\'on & Axiomas \\
+\hline
+\path{teorema_399_uv5101_4} & Paso 4: Teorema \#399 (\texttt{uv5101\_4}) & \texttt{[propext, Quot.sound]} \\
+\path{motor1_norma_y_orden_425} & Paso 2: norma unitaria y orden $425$ & \texttt{[propext, Quot.sound]} \\
+\path{motor2_inverso_conjugado_424} & Paso 3: inverso conjugado $h_{17}^{424}$ & \texttt{[propext, Quot.sound]} \\
+\path{motor3_extremos_bloque4} & Paso 4: valores en $m = 340, 382, 424$ & \texttt{[propext, Quot.sound]} \\
+\path{motor4_puente_universal_bloque4} & Paso 4: puente $\forall m \in [340, 424]$ & \texttt{[propext, Quot.sound]} \\
+\path{teorema_maestro_399} & Conjunci\'on maestra certificada & \texttt{[propext, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\noindent\textbf{Cierre honesto.}
+Queda completamente demostrado y certificado en Lean 4.36.0 + Mathlib y SymPy el Teorema \#399 (\texttt{uv5101\_4}) junto con sus cuatro motores estructurales, cerrando el quinto y \'ultimo bloque del per\'iodo $425$ en $\Z/5101\Z$. El cierre global de $N_3$ y la resoluci\'on del problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$ permanecen abiertos fuera de este teorema individual.
+
+\end{document}
